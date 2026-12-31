@@ -20,6 +20,8 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.austin410203.lumibreak
         TARGETED_DEVICE_FAMILY: "1,2"
         CODE_SIGN_STYLE: Automatic
+        # 不自動產生 YOLOX 類別，會和 LBCore 的 YOLOX 撞名
+        COREML_CODEGEN_LANGUAGE: None
         GENERATE_INFOPLIST_FILE: NO
     info:
       path: App/Info.plist

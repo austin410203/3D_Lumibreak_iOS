@@ -26,6 +26,7 @@ import LBCore
   private var wave: Wave?
   /// arID → 世界座標
   private(set) var remote: [UUID: simd_float4x4] = [:]
+  private var remoteAt: [UUID: Double] = [:]
   private var tags: [UUID: AnchorEntity] = [:]
   static var now: Double { ProcessInfo.processInfo.systemUptime }
 
@@ -61,7 +62,7 @@ import LBCore
   // MARK: 開始與結束
   func start(multiplayer: Bool) {
     clearDrones(); rings.values.forEach { $0.removeFromParent() }; rings = [:]; objects = RoomObjects()
-    tags.values.forEach { $0.removeFromParent() }; tags = [:]; remote = [:]
+    tags.values.forEach { $0.removeFromParent() }; tags = [:]; remote = [:]; remoteAt = [:]
     UIApplication.shared.isIdleTimerDisabled = true
     #if !targetEnvironment(simulator)
     let c = ARWorldTrackingConfiguration()
@@ -121,6 +122,8 @@ import LBCore
   // MARK: 每格更新
   private func step(_ dt: Float) {
     let now = Arena.now, cam = camera
+    // ARKit 不提供參與者的追蹤狀態：3 秒沒更新就當作「未對位」，不用過期位置判定
+    for (id, t) in remoteAt where now - t > 3 { remote[id] = nil; remoteAt[id] = nil }
     beams.removeAll { b in if now > b.until { b.e.removeFromParent(); return true }; return false }
     for d in drones {
       let t = Float(now) + d.seed
@@ -156,7 +159,7 @@ import LBCore
   func droneTarget(spread: Float) -> Drone? {
     let c = camera
     return drones.compactMap { d -> (Drone, Float)? in
-      let v = d.e.position(relativeTo: nil) - c.pos, along = dot(v, c.dir); guard along > 0.1 else { return nil }
+      let v = d.e.position(relativeTo: nil) - c.pos, along = simd_dot(v, c.dir); guard along > 0.1 else { return nil }
       let gap = len(v - c.dir * along); return gap < (d.boss ? 0.42 : 0.24) + spread ? (d, along) : nil
     }.min { $0.1 < $1.1 }?.0
   }
@@ -187,9 +190,9 @@ import LBCore
   }
   func burst(_ p: V3, _ color: UIColor) {
     for _ in 0..<14 {
-      let e = ModelEntity(mesh: .generateBox(size: .random(in: 0.015...0.045)), materials: [UnlitMaterial(color: color)])
+      let e = ModelEntity(mesh: .generateBox(size: Float.random(in: 0.015...0.045)), materials: [UnlitMaterial(color: color)])
       root.addChild(e); e.setPosition(p, relativeTo: nil)
-      var t = e.transform; t.translation += V3(.random(in: -0.6...0.6), .random(in: -0.5...0.7), .random(in: -0.6...0.6)); t.scale = .one * 0.05
+      var t = e.transform; t.translation += V3(Float.random(in: -0.6...0.6), Float.random(in: -0.5...0.7), Float.random(in: -0.6...0.6)); t.scale = V3(repeating: 0.05)
       e.move(to: t, relativeTo: root, duration: 0.55, timingFunction: .easeOut); beams.append((e, Arena.now + 0.55))
     }
   }
@@ -298,8 +301,7 @@ extension Arena: ARSessionDelegate {
   private func track(_ anchors: [ARAnchor]) {
     for case let a as ARParticipantAnchor in anchors {
       guard let s = a.sessionIdentifier else { continue }
-      // 失去追蹤或座標無效時當作「未對位」，不用過期位置判定
-      remote[s] = a.isTracked && a.transform.columns.3.x.isFinite ? a.transform : nil
+      if a.transform.columns.3.x.isFinite { remote[s] = a.transform; remoteAt[s] = Arena.now } else { remote[s] = nil; remoteAt[s] = nil }
     }
   }
 }
