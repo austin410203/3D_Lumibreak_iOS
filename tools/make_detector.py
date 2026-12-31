@@ -1,7 +1,7 @@
 """在 CI（macOS）產生 App/Model/YOLOX.mlpackage。YOLOX-tiny，Apache-2.0，COCO 80 類。
 輸出 [1,3549,85]：未解碼的框＋已 sigmoid 的分數，解碼在 LBCore/Vision.swift。"""
 import pathlib, numpy as np, torch, coremltools as ct
-m = torch.hub.load('Megvii-BaseDetection/YOLOX:0.1.1rc0', 'yolox_tiny', pretrained=True, trust_repo=True, device='cpu').eval()
+m = torch.hub.load('Megvii-BaseDetection/YOLOX:main', 'yolox_tiny', pretrained=True, trust_repo=True, device='cpu').eval()
 m.head.decode_in_inference = False
 x = torch.rand(1, 3, 416, 416) * 255
 with torch.no_grad(): t = torch.jit.trace(m, x); y = t(x).numpy()

@@ -7,12 +7,21 @@ import LBCore
   enum Screen { case home, safety, lobby, play, result }
   @Published var screen: Screen = .home
   @Published var solo = true
-  @Published var code = "", status = "", notice = ""
+  @Published var code = ""
+  @Published var status = ""
+  @Published var notice = ""
   @Published var match = Match()
   @Published var weapon: Weapon = .pulse
   @Published var ammo = Weapon.pulse.magazine
-  @Published var reloading = false, firing = false, tracking = false, hitFlash = false, hurtFlash = false
-  @Published var hp = Match.maxHP, shield = 0, wave = 0, score = 0
+  @Published var reloading = false
+  @Published var firing = false
+  @Published var tracking = false
+  @Published var hitFlash = false
+  @Published var hurtFlash = false
+  @Published var hp = Match.maxHP
+  @Published var shield = 0
+  @Published var wave = 0
+  @Published var score = 0
   @Published var aimed: RoomObjects.Item?
   @Published var aligned = 0
   @Published var hackUntil = 0.0
