@@ -18,7 +18,11 @@ import LBCore
 #if targetEnvironment(simulator)
 /// CI 自動玩一輪：單人打物件與無人機，再用假玩家打一場對戰。截圖由 CI 依 CMSHOT 標記拍。
 @MainActor enum Demo {
-  static func shot(_ n: String) async { print("CMSHOT \(n)"); fflush(stdout); try? await Task.sleep(for: .seconds(2.5)) }
+  static func shot(_ n: String) async { print("CMSHOT \(n)"); fflush(stdout)
+    // CI 拍完會放一個檔案；最多等 25 秒
+    let f = NSTemporaryDirectory() + "shot_" + n
+    for _ in 0..<250 where !FileManager.default.fileExists(atPath: f) { try? await Task.sleep(for: .milliseconds(100)) }
+  }
   static func check(_ c: Bool, _ n: String) { print(c ? "RULE OK \(n)" : "RULE BAD \(n)"); fflush(stdout) }
   static func shoot(_ g: Game, at p: @escaping () -> V3?, seconds: Double) async {
     g.firing = true; let end = Arena.now + seconds

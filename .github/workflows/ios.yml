@@ -1,6 +1,6 @@
 # 核心測試、真機編譯、模擬器自動試玩同時跑；結果推到 native-ci 分支。repo 私人時略過。
 name: iOS
-on: { push: { branches: [main] }, workflow_dispatch: {} }
+on: { push: { branches: [main] }, workflow_dispatch: { inputs: { testflight: { description: Upload to TestFlight, type: boolean, default: false } } } }
 permissions: { contents: write }
 concurrency: { group: ios, cancel-in-progress: true }
 jobs:
@@ -58,10 +58,10 @@ jobs:
           APP=build/Build/Products/Debug-iphonesimulator/Lumibreak.app; ls "$APP" | grep -q YOLOX.mlmodelc || { echo "model missing"; exit 1; }
           U=$(xcrun simctl list devices available | grep -E "iPhone 1[67] Pro \(" | head -1 | grep -oE "[0-9A-F-]{36}")
           xcrun simctl bootstatus "$U" -b >/dev/null; xcrun simctl install "$U" $APP
-          xcrun simctl launch --console-pty "$U" com.austin410203.lumibreak -demo -lang zh > ci-out/run.log 2>&1 & P=$!; SEEN=""
+          xcrun simctl launch --console-pty "$U" com.austin410203.lumibreak -demo -lang zh > ci-out/run.log 2>&1 & P=$!; SEEN=""; D=$(xcrun simctl get_app_container "$U" com.austin410203.lumibreak data); mkdir -p "$D/tmp"
           for i in $(seq 480); do
             for S in home safety object drone lobby versus result; do
-              if [[ "$SEEN" != *" $S "* ]] && grep -q "CMSHOT $S" ci-out/run.log; then sleep 0.4; xcrun simctl io "$U" screenshot ci-out/$S.png >/dev/null 2>&1; SEEN="$SEEN $S "; fi
+              if [[ "$SEEN" != *" $S "* ]] && grep -q "CMSHOT $S" ci-out/run.log; then sleep 0.4; xcrun simctl io "$U" screenshot ci-out/$S.png >/dev/null 2>&1; touch "$D/tmp/shot_$S"; SEEN="$SEEN $S "; fi
             done
             grep -q "CMSHOT done" ci-out/run.log && break; kill -0 $P 2>/dev/null || break; sleep 0.25
           done
@@ -69,6 +69,61 @@ jobs:
       - if: ${{ always() }}
         uses: actions/upload-artifact@v4
         with: { name: "out-iphonesimulator", path: ci-out }
+  testflight:
+    if: ${{ !github.event.repository.private && github.event_name == 'workflow_dispatch' && inputs.testflight }}
+    needs: [core, app]
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - { uses: actions/download-artifact@v4, with: { name: model, path: App/Model } }
+      - run: X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1); [ -n "$X" ] && sudo xcode-select -s "$X"; brew install xcodegen; xcodegen generate
+      - name: Write App Store Connect key
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/keys"
+          K="$RUNNER_TEMP/keys/AuthKey.p8"
+          printf '%s\n' "$ASC_KEY_P8" | tr -d '\r' | sed '/^[[:space:]]*$/d' > "$K"
+          if ! grep -q 'BEGIN PRIVATE KEY' "$K"; then
+            { echo '-----BEGIN PRIVATE KEY-----'; tr -d ' \n' < "$K" | fold -w 64; echo; echo '-----END PRIVATE KEY-----'; } > "$K.tmp" && mv "$K.tmp" "$K"
+          fi
+          openssl pkey -in "$K" -noout || { echo "::error::ASC_KEY_P8 is not a valid private key"; exit 1; }
+      # 不建 Distribution 憑證（名額已滿、舊的不能撤）：不簽封存，匯出時由雲端簽署
+      - name: Archive
+        env:
+          TEAM: ${{ secrets.APPLE_TEAM_ID }}
+          KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ISSUER: ${{ secrets.ASC_ISSUER_ID || '69a6de98-2fa2-47e3-e053-5b8c7c11a4d1' }}
+        run: |
+          xcodebuild -project Lumibreak.xcodeproj -scheme Lumibreak -configuration Release -destination 'generic/platform=iOS' \
+            -archivePath build/App.xcarchive archive CURRENT_PROJECT_VERSION=${{ github.run_number }} DEVELOPMENT_TEAM="$TEAM" \
+            CODE_SIGNING_ALLOWED=NO > archive.log 2>&1 || { grep -E "error:" archive.log | sort -u | head -20; tail -n 20 archive.log; exit 1; }
+          ls build/App.xcarchive/Products/Applications/Lumibreak.app | grep YOLOX.mlmodelc
+      - name: Export and upload to TestFlight
+        env:
+          TEAM: ${{ secrets.APPLE_TEAM_ID }}
+          KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ISSUER: ${{ secrets.ASC_ISSUER_ID || '69a6de98-2fa2-47e3-e053-5b8c7c11a4d1' }}
+        run: |
+          cat > ExportOptions.plist <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>teamID</key><string>$TEAM</string>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+          </dict></plist>
+          PLIST
+          set -o pipefail
+          xcodebuild -exportArchive -archivePath build/App.xcarchive -exportPath build/export -exportOptionsPlist ExportOptions.plist \
+            -allowProvisioningUpdates -authenticationKeyPath "$RUNNER_TEMP/keys/AuthKey.p8" \
+            -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER" 2>&1 | tail -n 60
+      - name: Remove the API key
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/keys"
   publish:
     if: ${{ always() && !github.event.repository.private }}
     needs: [core, device, app]

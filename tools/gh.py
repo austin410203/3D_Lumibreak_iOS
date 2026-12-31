@@ -38,7 +38,7 @@ elif cmd == 'jobs':
     for j in api('GET', f"/repos/{REPO}/actions/runs/{run['id']}/jobs")['jobs']:
         print(j['name'], j['status'], j['conclusion'], [(s['name'], s['conclusion']) for s in j['steps'] if s['conclusion'] not in ('success', 'skipped', None)])
 elif cmd == 'dispatch':
-    api('POST', f'/repos/{REPO}/actions/workflows/ios.yml/dispatches', {'ref': 'main'})
+    api('POST', f'/repos/{REPO}/actions/workflows/ios.yml/dispatches', {'ref': 'main', 'inputs': {'testflight': 'testflight' in sys.argv[2:]}})
     print('dispatched')
 elif cmd == 'asc':        # asc status|sub|legal|prepare
     api('POST', f'/repos/{REPO}/actions/workflows/asc.yml/dispatches', {'ref': 'main', 'inputs': {'task': sys.argv[2]}}); print('dispatched asc', sys.argv[2])
