@@ -1,0 +1,806 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild -project Lumibreak.xcodeproj -scheme Lumibreak -configuration Debug -sdk iphoneos -destination generic/platform=iOS -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+    SDKROOT = iphoneos26.5
+
+Resolve Package Graph
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  LBCore: /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+
+2026-12-31 17:24:51.719 xcodebuild[1468:7798] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (3 targets)
+    Target 'Lumibreak' in project 'Lumibreak'
+        ➜ Explicit dependency on target 'LBCore' in project 'LBCore'
+    Target 'LBCore' in project 'LBCore'
+        ➜ Explicit dependency on target 'LBCore' in project 'LBCore'
+    Target 'LBCore' in project 'LBCore' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+Build description signature: 42d38ef8efc9685977cb63a5eed9f33b
+Build description path: /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/XCBuildData/42d38ef8efc9685977cb63a5eed9f33b.xcbuilddata
+ClangStatCache /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/Lumibreak.xcodeproj
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -o /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache
+
+CreateBuildDirectory /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/Lumibreak.xcodeproj
+    builtin-create-build-directory /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products
+
+CreateBuildDirectory /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/Lumibreak.xcodeproj
+    builtin-create-build-directory /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex
+
+CreateBuildDirectory /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/Lumibreak.xcodeproj
+    builtin-create-build-directory /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos
+
+CreateBuildDirectory /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/Lumibreak.xcodeproj
+    builtin-create-build-directory /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/ExplicitPrecompiledModules
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/Lumibreak.xcodeproj
+    builtin-create-build-directory /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+WriteAuxiliaryFile /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak-e3880722d4d5ee0375d2467ae53efae1-VFS-iphoneos/all-product-headers.yaml
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/Lumibreak.xcodeproj
+    write-file /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak-e3880722d4d5ee0375d2467ae53efae1-VFS-iphoneos/all-product-headers.yaml
+
+CreateBuildDirectory /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphoneos
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/Lumibreak.xcodeproj
+    builtin-create-build-directory /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphoneos
+
+CreateBuildDirectory /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/PackageFrameworks
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/Lumibreak.xcodeproj
+    builtin-create-build-directory /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/PackageFrameworks
+
+WriteAuxiliaryFile /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Objects-normal/arm64/Lumibreak.SwiftFileList (in target 'Lumibreak' from project 'Lumibreak')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    write-file /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Objects-normal/arm64/Lumibreak.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Objects-normal/arm64/Lumibreak_const_extract_protocols.json (in target 'Lumibreak' from project 'Lumibreak')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    write-file /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Objects-normal/arm64/Lumibreak_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Objects-normal/arm64/Lumibreak.SwiftConstValuesFileList (in target 'Lumibreak' from project 'Lumibreak')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    write-file /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Objects-normal/arm64/Lumibreak.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Objects-normal/arm64/Lumibreak.LinkFileList (in target 'Lumibreak' from project 'Lumibreak')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    write-file /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Objects-normal/arm64/Lumibreak.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Objects-normal/arm64/Lumibreak-OutputFileMap.json (in target 'Lumibreak' from project 'Lumibreak')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    write-file /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Objects-normal/arm64/Lumibreak-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Lumibreak.hmap (in target 'Lumibreak' from project 'Lumibreak')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    write-file /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Lumibreak.hmap
+
+WriteAuxiliaryFile /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Lumibreak.DependencyStaticMetadataFileList (in target 'Lumibreak' from project 'Lumibreak')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    write-file /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Lumibreak.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Lumibreak.DependencyMetadataFileList (in target 'Lumibreak' from project 'Lumibreak')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    write-file /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Lumibreak.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Lumibreak-project-headers.hmap (in target 'Lumibreak' from project 'Lumibreak')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    write-file /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Lumibreak-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Lumibreak-own-target-headers.hmap (in target 'Lumibreak' from project 'Lumibreak')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    write-file /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Lumibreak-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Lumibreak-generated-files.hmap (in target 'Lumibreak' from project 'Lumibreak')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    write-file /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Lumibreak-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Lumibreak-all-target-headers.hmap (in target 'Lumibreak' from project 'Lumibreak')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    write-file /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Lumibreak-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Lumibreak-all-non-framework-target-headers.hmap (in target 'Lumibreak' from project 'Lumibreak')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    write-file /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Lumibreak-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Lumibreak-DebugDylibPath-normal-arm64.txt (in target 'Lumibreak' from project 'Lumibreak')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    write-file /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Lumibreak-DebugDylibPath-normal-arm64.txt
+
+WriteAuxiliaryFile /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Lumibreak-DebugDylibInstallName-normal-arm64.txt (in target 'Lumibreak' from project 'Lumibreak')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    write-file /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Lumibreak-DebugDylibInstallName-normal-arm64.txt
+
+WriteAuxiliaryFile /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/LBCore.build/Debug-iphoneos/LBCore.build/Objects-normal/arm64/LBCore_const_extract_protocols.json (in target 'LBCore' from project 'LBCore')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    write-file /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/LBCore.build/Debug-iphoneos/LBCore.build/Objects-normal/arm64/LBCore_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/LBCore.build/Debug-iphoneos/LBCore.build/Objects-normal/arm64/LBCore.SwiftFileList (in target 'LBCore' from project 'LBCore')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    write-file /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/LBCore.build/Debug-iphoneos/LBCore.build/Objects-normal/arm64/LBCore.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/LBCore.build/Debug-iphoneos/LBCore.build/Objects-normal/arm64/LBCore.SwiftConstValuesFileList (in target 'LBCore' from project 'LBCore')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    write-file /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/LBCore.build/Debug-iphoneos/LBCore.build/Objects-normal/arm64/LBCore.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/LBCore.build/Debug-iphoneos/LBCore.build/Objects-normal/arm64/LBCore.LinkFileList (in target 'LBCore' from project 'LBCore')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    write-file /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/LBCore.build/Debug-iphoneos/LBCore.build/Objects-normal/arm64/LBCore.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/LBCore.build/Debug-iphoneos/LBCore.build/Objects-normal/arm64/LBCore-OutputFileMap.json (in target 'LBCore' from project 'LBCore')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    write-file /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/LBCore.build/Debug-iphoneos/LBCore.build/Objects-normal/arm64/LBCore-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/LBCore.build/Debug-iphoneos/LBCore.build/LBCore.modulemap (in target 'LBCore' from project 'LBCore')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    write-file /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/LBCore.build/Debug-iphoneos/LBCore.build/LBCore.modulemap
+
+WriteAuxiliaryFile /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/LBCore.build/Debug-iphoneos/LBCore.build/LBCore.DependencyStaticMetadataFileList (in target 'LBCore' from project 'LBCore')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    write-file /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/LBCore.build/Debug-iphoneos/LBCore.build/LBCore.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/LBCore.build/Debug-iphoneos/LBCore.build/LBCore.DependencyMetadataFileList (in target 'LBCore' from project 'LBCore')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    write-file /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/LBCore.build/Debug-iphoneos/LBCore.build/LBCore.DependencyMetadataFileList
+
+MkDir /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/Lumibreak.app (in target 'Lumibreak' from project 'Lumibreak')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    /bin/mkdir -p /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/Lumibreak.app
+
+Copy /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/GeneratedModuleMaps-iphoneos/LBCore.modulemap /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/LBCore.build/Debug-iphoneos/LBCore.build/LBCore.modulemap (in target 'LBCore' from project 'LBCore')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/LBCore.build/Debug-iphoneos/LBCore.build/LBCore.modulemap /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/GeneratedModuleMaps-iphoneos
+
+SwiftDriver LBCore normal arm64 com.apple.xcode.tools.swift.compiler (in target 'LBCore' from project 'LBCore')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/Lumibreak.xcodeproj
+    builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name LBCore -Onone @/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/LBCore.build/Debug-iphoneos/LBCore.build/Objects-normal/arm64/LBCore.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -target arm64-apple-ios17.0 -g -module-cache-path /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib -F /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/Developer/Library/Frameworks -c -j5 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache -output-file-map /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/LBCore.build/Debug-iphoneos/LBCore.build/Objects-normal/arm64/LBCore-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/LBCore.build/Debug-iphoneos/LBCore.build/Objects-normal/arm64/LBCore.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/Session.modulevalidation -package-name _d_lumibreak_ios -Xcc -I/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/LBCore.build/Debug-iphoneos/LBCore.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/LBCore.build/Debug-iphoneos/LBCore.build/Objects-normal/arm64/LBCore_const_extract_protocols.json -Xcc -I/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/include -Xcc -I/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/LBCore.build/Debug-iphoneos/LBCore.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/LBCore.build/Debug-iphoneos/LBCore.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/LBCore.build/Debug-iphoneos/LBCore.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/LBCore.build/Debug-iphoneos/LBCore.build/Objects-normal/arm64/LBCore-Swift.h -working-directory /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/Lumibreak.xcodeproj -experimental-emit-module-separately -disable-cmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/_AvailabilityInternal-DCTKXEXZOGBGQWMBACM30MMD5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/ptrauth-ERH8JFF7S4PZGLYRJKLIST4RJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/_Builtin_float-B615R0E4ST8FLYRSFGE608VNQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/_Builtin_stdbool-72AO6J8OYE0Q3VOM42SWFR7EP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/_Builtin_stddef-71J23TO6KCM9GFUZOPOHD5MC9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/ptrcheck-20CVNL55OOP4TF8FNALA7ECM2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/_SwiftConcurrencyShims-ERV2FNQ6Z993UHMD0BCJP54VH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/_Builtin_stdarg-X99WCSTWHWSEKRM3YG4E9KHM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/SwiftShims-3KJGBQNRWLXCF8L99LD7RGHFE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/_DarwinFoundation1-DEIPKYHNZKYFKFVB9IWT0DJJU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/_Builtin_limits-CEXCGATDRI9I0QZ1LEZLMEMOV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/_DarwinFoundation2-CS8HGX85E4GO5EG5SKS2MNBYK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/_Builtin_stdint-8I5EXHCQ5BXNKKKYMLXTCL2CO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/sys_types-APUYZKZ23DU4SNCAO7PPU67MZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/_DarwinFoundation3-C99K9A34VDLSJ3C26TDTOYKYF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/_Builtin_inttypes-7UKW0VCYPC8O9DFNASCD68FLE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/Darwin-8EHY08X9MNY7MHF9UY8417NT5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/ObjectiveC-3E0I3OVNCV7JELBQQNGLIXAWT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/os_object-E7E23XL0YHM02N7R39AYFJ1LY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/os_workgroup-9IRVFT3D1YK8TUYO0AYO3U0E2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/Dispatch-67LAC6BTW4VD80IF7UG7CQ8UM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/XPC-5SSRLN96CXA5IYJTB0HQJL04O.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/CoreFoundation-C4CNP48I8UTQF7JDPKBVA38BU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/Security-4AESVZNLKGCK3BEHENNSO71JG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/CFNetwork-95BYHB8WWYQMY4QSGFT5DDAKX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/Foundation-C992UP2PXEVR0YOEL9RO91V4M.pcm
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ LBCore (in target 'LBCore' from project 'LBCore')
+
+EmitSwiftModule normal arm64 (in target 'LBCore' from project 'LBCore')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/Lumibreak.xcodeproj
+    
+
+SwiftCompile normal arm64 Compiling\ Vision.swift /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/Sources/LBCore/Vision.swift (in target 'LBCore' from project 'LBCore')
+SwiftCompile normal arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/Sources/LBCore/Vision.swift (in target 'LBCore' from project 'LBCore')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/Lumibreak.xcodeproj
+    
+
+SwiftCompile normal arm64 Compiling\ Rules.swift /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/Sources/LBCore/Rules.swift (in target 'LBCore' from project 'LBCore')
+SwiftCompile normal arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/Sources/LBCore/Rules.swift (in target 'LBCore' from project 'LBCore')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/Lumibreak.xcodeproj
+    
+
+SwiftCompile normal arm64 Compiling\ Aim.swift /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/Sources/LBCore/Aim.swift (in target 'LBCore' from project 'LBCore')
+
+SwiftCompile normal arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/Sources/LBCore/Aim.swift (in target 'LBCore' from project 'LBCore')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/Lumibreak.xcodeproj
+    
+
+SwiftCompile normal arm64 Compiling\ Wire.swift /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/Sources/LBCore/Wire.swift (in target 'LBCore' from project 'LBCore')
+
+SwiftCompile normal arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/Sources/LBCore/Wire.swift (in target 'LBCore' from project 'LBCore')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/Lumibreak.xcodeproj
+    
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for LBCore (in target 'LBCore' from project 'LBCore')
+
+SwiftDriver\ Compilation\ Requirements LBCore normal arm64 com.apple.xcode.tools.swift.compiler (in target 'LBCore' from project 'LBCore')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/Lumibreak.xcodeproj
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name LBCore -Onone @/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/LBCore.build/Debug-iphoneos/LBCore.build/Objects-normal/arm64/LBCore.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -target arm64-apple-ios17.0 -g -module-cache-path /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib -F /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/Developer/Library/Frameworks -c -j5 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache -output-file-map /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/LBCore.build/Debug-iphoneos/LBCore.build/Objects-normal/arm64/LBCore-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/LBCore.build/Debug-iphoneos/LBCore.build/Objects-normal/arm64/LBCore.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/Session.modulevalidation -package-name _d_lumibreak_ios -Xcc -I/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/LBCore.build/Debug-iphoneos/LBCore.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/LBCore.build/Debug-iphoneos/LBCore.build/Objects-normal/arm64/LBCore_const_extract_protocols.json -Xcc -I/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/include -Xcc -I/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/LBCore.build/Debug-iphoneos/LBCore.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/LBCore.build/Debug-iphoneos/LBCore.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/LBCore.build/Debug-iphoneos/LBCore.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/LBCore.build/Debug-iphoneos/LBCore.build/Objects-normal/arm64/LBCore-Swift.h -working-directory /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/Lumibreak.xcodeproj -experimental-emit-module-separately -disable-cmo
+
+SwiftMergeGeneratedHeaders /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/GeneratedModuleMaps-iphoneos/LBCore-Swift.h /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/LBCore.build/Debug-iphoneos/LBCore.build/Objects-normal/arm64/LBCore-Swift.h (in target 'LBCore' from project 'LBCore')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/LBCore.build/Debug-iphoneos/LBCore.build/Objects-normal/arm64/LBCore-Swift.h -o /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/GeneratedModuleMaps-iphoneos/LBCore-Swift.h
+
+Copy /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/LBCore.swiftmodule/arm64-apple-ios.swiftmodule /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/LBCore.build/Debug-iphoneos/LBCore.build/Objects-normal/arm64/LBCore.swiftmodule (in target 'LBCore' from project 'LBCore')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/LBCore.build/Debug-iphoneos/LBCore.build/Objects-normal/arm64/LBCore.swiftmodule /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/LBCore.swiftmodule/arm64-apple-ios.swiftmodule
+
+Copy /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/LBCore.swiftmodule/arm64-apple-ios.swiftdoc /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/LBCore.build/Debug-iphoneos/LBCore.build/Objects-normal/arm64/LBCore.swiftdoc (in target 'LBCore' from project 'LBCore')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/LBCore.build/Debug-iphoneos/LBCore.build/Objects-normal/arm64/LBCore.swiftdoc /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/LBCore.swiftmodule/arm64-apple-ios.swiftdoc
+
+Copy /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/LBCore.swiftmodule/arm64-apple-ios.abi.json /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/LBCore.build/Debug-iphoneos/LBCore.build/Objects-normal/arm64/LBCore.abi.json (in target 'LBCore' from project 'LBCore')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/LBCore.build/Debug-iphoneos/LBCore.build/Objects-normal/arm64/LBCore.abi.json /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/LBCore.swiftmodule/arm64-apple-ios.abi.json
+
+Copy /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/LBCore.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/LBCore.build/Debug-iphoneos/LBCore.build/Objects-normal/arm64/LBCore.swiftsourceinfo (in target 'LBCore' from project 'LBCore')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/LBCore.build/Debug-iphoneos/LBCore.build/Objects-normal/arm64/LBCore.swiftsourceinfo /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/LBCore.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo
+
+MkDir /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/assetcatalog_output/unthinned (in target 'Lumibreak' from project 'Lumibreak')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    /bin/mkdir -p /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/assetcatalog_output/unthinned
+
+MkDir /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/assetcatalog_output/thinned (in target 'Lumibreak' from project 'Lumibreak')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    /bin/mkdir -p /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/assetcatalog_output/thinned
+
+GenerateAssetSymbols /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/Assets.xcassets (in target 'Lumibreak' from project 'Lumibreak')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/Assets.xcassets --compile /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/Lumibreak.app --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/assetcatalog_dependencies --output-partial-info-plist /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/assetcatalog_generated_info.plist --app-icon AppIcon --compress-pngs --enable-on-demand-resources YES --development-region en --target-device iphone --target-device ipad --minimum-deployment-target 17.0 --platform iphoneos --bundle-identifier com.austin410203.lumibreak --generate-swift-asset-symbol-extensions NO --generate-swift-asset-symbols /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/DerivedSources/GeneratedAssetSymbols.swift --generate-objc-asset-symbols /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/DerivedSources/GeneratedAssetSymbols.h --generate-asset-symbol-index /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/* com.apple.actool.compilation-results */
+/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/DerivedSources/GeneratedAssetSymbols.h
+/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/DerivedSources/GeneratedAssetSymbols.swift
+
+
+CompileAssetCatalogVariant thinned /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/Lumibreak.app /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/Assets.xcassets (in target 'Lumibreak' from project 'Lumibreak')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/Assets.xcassets --compile /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/assetcatalog_output/thinned --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/assetcatalog_dependencies_thinned --output-partial-info-plist /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/assetcatalog_generated_info.plist_thinned --app-icon AppIcon --compress-pngs --enable-on-demand-resources YES --development-region en --target-device iphone --target-device ipad --minimum-deployment-target 17.0 --platform iphoneos
+/* com.apple.actool.compilation-results */
+/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/assetcatalog_generated_info.plist_thinned
+/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/assetcatalog_output/thinned/AppIcon60x60@2x.png
+/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/assetcatalog_output/thinned/AppIcon76x76@2x~ipad.png
+/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/assetcatalog_output/thinned/Assets.car
+
+
+SwiftDriverJobDiscovery normal arm64 Compiling Aim.swift (in target 'LBCore' from project 'LBCore')
+
+SwiftDriver Lumibreak normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Lumibreak' from project 'Lumibreak')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Lumibreak -Onone @/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Objects-normal/arm64/Lumibreak.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -target arm64-apple-ios17.0 -g -module-cache-path /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos -F /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/PackageFrameworks -F /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos -c -j5 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache -output-file-map /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Objects-normal/arm64/Lumibreak-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Objects-normal/arm64/Lumibreak.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Objects-normal/arm64/Lumibreak_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Lumibreak-generated-files.hmap -Xcc -I/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Lumibreak-own-target-headers.hmap -Xcc -I/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Lumibreak-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak-e3880722d4d5ee0375d2467ae53efae1-VFS-iphoneos/all-product-headers.yaml -Xcc -iquote -Xcc /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Lumibreak-project-headers.hmap -Xcc -I/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/include -Xcc -I/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Objects-normal/arm64/Lumibreak-Swift.h -working-directory /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Compiling Vision.swift (in target 'LBCore' from project 'LBCore')
+
+SwiftDriverJobDiscovery normal arm64 Compiling Wire.swift (in target 'LBCore' from project 'LBCore')
+
+SwiftDriverJobDiscovery normal arm64 Compiling Rules.swift (in target 'LBCore' from project 'LBCore')
+
+SwiftDriver\ Compilation LBCore normal arm64 com.apple.xcode.tools.swift.compiler (in target 'LBCore' from project 'LBCore')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/Lumibreak.xcodeproj
+    builtin-Swift-Compilation -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name LBCore -Onone @/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/LBCore.build/Debug-iphoneos/LBCore.build/Objects-normal/arm64/LBCore.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -target arm64-apple-ios17.0 -g -module-cache-path /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib -F /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/Developer/Library/Frameworks -c -j5 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache -output-file-map /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/LBCore.build/Debug-iphoneos/LBCore.build/Objects-normal/arm64/LBCore-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/LBCore.build/Debug-iphoneos/LBCore.build/Objects-normal/arm64/LBCore.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/Session.modulevalidation -package-name _d_lumibreak_ios -Xcc -I/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/LBCore.build/Debug-iphoneos/LBCore.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/LBCore.build/Debug-iphoneos/LBCore.build/Objects-normal/arm64/LBCore_const_extract_protocols.json -Xcc -I/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/include -Xcc -I/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/LBCore.build/Debug-iphoneos/LBCore.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/LBCore.build/Debug-iphoneos/LBCore.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/LBCore.build/Debug-iphoneos/LBCore.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/LBCore.build/Debug-iphoneos/LBCore.build/Objects-normal/arm64/LBCore-Swift.h -working-directory /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/Lumibreak.xcodeproj -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/LBCore.o normal (in target 'LBCore' from project 'LBCore')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0 -r -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -O0 -F/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphoneos -F/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos -iframework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/Library/Frameworks -iframework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/Developer/Library/Frameworks -filelist /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/LBCore.build/Debug-iphoneos/LBCore.build/Objects-normal/arm64/LBCore.LinkFileList -nostdlib -Xlinker -object_path_lto -Xlinker /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/LBCore.build/Debug-iphoneos/LBCore.build/Objects-normal/arm64/LBCore_lto.o -Xlinker -no_deduplicate -Xlinker -dependency_info -Xlinker /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/LBCore.build/Debug-iphoneos/LBCore.build/Objects-normal/arm64/LBCore_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/LBCore.build/Debug-iphoneos/LBCore.build/Objects-normal/arm64/LBCore.swiftmodule @/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/LBCore.build/Debug-iphoneos/LBCore.build/Objects-normal/arm64/LBCore-linker-args.resp -o /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/LBCore.o
+
+ExtractAppIntentsMetadata (in target 'LBCore' from project 'LBCore')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.pZ1PPd/Metal.xctoolchain --module-name LBCore --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk --xcode-version 17F113 --platform-family iOS --deployment-target 17.0 --bundle-identifier -d-lumibreak-ios.LBCore --output /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/LBCore.appintents --target-triple arm64-apple-ios17.0 --binary-file /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/LBCore.o --dependency-file /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/LBCore.build/Debug-iphoneos/LBCore.build/Objects-normal/arm64/LBCore_dependency_info.dat --stringsdata-file /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/LBCore.build/Debug-iphoneos/LBCore.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/LBCore.build/Debug-iphoneos/LBCore.build/Objects-normal/arm64/LBCore.SwiftFileList --metadata-file-list /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/LBCore.build/Debug-iphoneos/LBCore.build/LBCore.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/LBCore.build/Debug-iphoneos/LBCore.build/LBCore.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/LBCore.build/Debug-iphoneos/LBCore.build/Objects-normal/arm64/LBCore.SwiftConstValuesFileList --force --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-31 17:24:57.042 appintentsmetadataprocessor[1602:8402] Starting appintentsmetadataprocessor export
+2026-12-31 17:24:57.077 appintentsmetadataprocessor[1602:8402] Extracted no relevant App Intents symbols, skipping writing output
+
+RegisterExecutionPolicyException /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/LBCore.o (in target 'LBCore' from project 'LBCore')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    builtin-RegisterExecutionPolicyException /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/LBCore.o
+
+CpResource /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/Lumibreak.app/drone.usdz /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/Assets3D/drone.usdz (in target 'Lumibreak' from project 'Lumibreak')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/Assets3D/drone.usdz /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/Lumibreak.app
+
+CpResource /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/Lumibreak.app/boss.usdz /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/Assets3D/boss.usdz (in target 'Lumibreak' from project 'Lumibreak')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/Assets3D/boss.usdz /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/Lumibreak.app
+
+CpResource /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/Lumibreak.app/blaster.usdz /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/Assets3D/blaster.usdz (in target 'Lumibreak' from project 'Lumibreak')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/Assets3D/blaster.usdz /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/Lumibreak.app
+
+Ld /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/Lumibreak.app/__preview.dylib normal (in target 'Lumibreak' from project 'Lumibreak')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0 -dynamiclib -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -O0 -L/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos -F/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/PackageFrameworks -F/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos -install_name @rpath/Lumibreak.debug.dylib -Xlinker -dead_strip -rdynamic -Xlinker -no_deduplicate -Xlinker -dependency_info -Xlinker /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Objects-normal/arm64/Lumibreak_dependency_info.dat -o /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/Lumibreak.app/__preview.dylib
+
+CpResource /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/Lumibreak.app/PrivacyInfo.xcprivacy /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/PrivacyInfo.xcprivacy (in target 'Lumibreak' from project 'Lumibreak')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/PrivacyInfo.xcprivacy /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/Lumibreak.app
+
+CopyStringsFile /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/Lumibreak.app/zh-Hant.lproj/InfoPlist.strings /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/zh-Hant.lproj/InfoPlist.strings (in target 'Lumibreak' from project 'Lumibreak')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    builtin-copyStrings --validate --outputencoding binary --outfilename InfoPlist.strings --outdir /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/Lumibreak.app/zh-Hant.lproj -- /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/zh-Hant.lproj/InfoPlist.strings
+/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/zh-Hant.lproj/InfoPlist.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'Lumibreak' from project 'Lumibreak')
+
+CopyStringsFile /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/Lumibreak.app/ko.lproj/InfoPlist.strings /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/ko.lproj/InfoPlist.strings (in target 'Lumibreak' from project 'Lumibreak')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    builtin-copyStrings --validate --outputencoding binary --outfilename InfoPlist.strings --outdir /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/Lumibreak.app/ko.lproj -- /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/ko.lproj/InfoPlist.strings
+/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/ko.lproj/InfoPlist.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'Lumibreak' from project 'Lumibreak')
+
+CopyStringsFile /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/Lumibreak.app/ja.lproj/InfoPlist.strings /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/ja.lproj/InfoPlist.strings (in target 'Lumibreak' from project 'Lumibreak')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    builtin-copyStrings --validate --outputencoding binary --outfilename InfoPlist.strings --outdir /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/Lumibreak.app/ja.lproj -- /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/ja.lproj/InfoPlist.strings
+/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/ja.lproj/InfoPlist.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'Lumibreak' from project 'Lumibreak')
+
+CopyStringsFile /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/Lumibreak.app/es.lproj/InfoPlist.strings /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/es.lproj/InfoPlist.strings (in target 'Lumibreak' from project 'Lumibreak')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    builtin-copyStrings --validate --outputencoding binary --outfilename InfoPlist.strings --outdir /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/Lumibreak.app/es.lproj -- /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/es.lproj/InfoPlist.strings
+/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/es.lproj/InfoPlist.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'Lumibreak' from project 'Lumibreak')
+
+CopyStringsFile /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/Lumibreak.app/en.lproj/InfoPlist.strings /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/en.lproj/InfoPlist.strings (in target 'Lumibreak' from project 'Lumibreak')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    builtin-copyStrings --validate --outputencoding binary --outfilename InfoPlist.strings --outdir /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/Lumibreak.app/en.lproj -- /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/en.lproj/InfoPlist.strings
+/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/en.lproj/InfoPlist.strings:1:1: note: detected encoding of input file as Unicode (UTF-8) (in target 'Lumibreak' from project 'Lumibreak')
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/GroupActivities-5V2ZXVO5UUYTOO24G5ZEYCIFS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/_Builtin_stdbool-46VWB3CLY422PV4P1QH7XHURT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/DeveloperToolsSupport-8R67RH0NS894QWL7ZGN8LH2KR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/_Builtin_float-153RQKC8I8H24UQSV5FAHM7EW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/_Builtin_stddef-8TBRG4ZG7369UW8IM48KLPOBI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/_SwiftConcurrencyShims-13M06OZ6EFQY9RQP90DG8X39K.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/ptrauth-6HWOYC39JSHCKT72JM0W101TF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/_AvailabilityInternal-BFPQWWRPS6Y4JIHI3X9JT3N1D.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/SwiftShims-BQHXG8837V8972ZULKA53SZRW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/_Builtin_stdarg-A5M8L5AL2I29D0JYWE9UKNNOZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/ptrcheck-3FEU6AVBO8QP19FUN1L0LEOK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/_DarwinFoundation1-2KZ33502H5U9FHH8V5RXZ6O88.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/_Builtin_limits-EAU2RO944FW2X6I2OA01U3OZ7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/_DarwinFoundation2-LDL9CFRCJWF6CXSS2HIQKZS3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/_Builtin_tgmath-6MGRE6SZL1ZHCLCR2Q8ZQNL2H.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/sys_types-L93CWGGUIM1DQPYG9PF2RM3L.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/_Builtin_stdint-86IDSALHKV34UF3QVFLXDIE4B.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/_Builtin_intrinsics-CA6DTFS03HX4AYXUNBKOJMV9J.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/_DarwinFoundation3-4PF8C4J6S00R1EY1M46FAY95E.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/_Builtin_stdatomic-BX41EP6ZA55PTPAMCA4XOP1OQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/_Builtin_inttypes-BFK279MF6S7INPDO3ASEEXJOS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/Darwin-6EDQLC146NIOWV9KPO4XR29UV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/simd-AZ6K692HS31GJNM4R52XEJDXI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/MachO-B8S9YCKUG85DALOGKFN33K5WH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/ObjectiveC-7LYE3I6SOMT8UDZRB8LS3DN0L.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/os_object-4DVCIRTNKR1NYX3HDU3C21TYC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/os_workgroup-CLYUHITYVDWTJP4T4GPP82S5M.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/Spatial-4K5Y0QQW3T4HTKFW9Q4RKDPYX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/Dispatch-DIJAM04X1U9LCEZR2CH89YN66.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/CoreFoundation-4EWC2IAGQ32JLRU5S11IAWY8N.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/XPC-3WQSRDFFA5RE309NIW8R3QUVV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/dnssd-DYDYIZ8QBFBNMSXJLW87TUSF6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/os-9DMX5RGCHGUZIEMLKGVL0IB4W.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/CoreGraphics-CR8AO1Y7UW0TDLBLKVB2QSDST.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/CoreServices-52XZ5ZSR3S58F26S61RHVXXIS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/CFNetwork-8GIZ654WK8KASW8W91M3GWLHP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/Security-CK5XBJHVNZ3EQ7O3O0XWF7Z3V.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/CoreAudioTypes-1MVINQNLUJXCO5VRYOF7C0CUN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/ImageIO-ATYO66SB2YIG5G030F9KTMPLH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/CoreText-81LDUQOOTBSBUUH2NJZTFEAD3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/Foundation-EGSI30RG8GGBUWSBN1LXN91L5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/CoreAudio-2SRI6EZ2942O2H4AEGJ9U9D99.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/OSLog-YYYUX3LI51NF393XW9SUBYYK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/IOSurface-6FYC0UHNX86WZ9UN96OF28C9Q.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/_LocationEssentials-62FM4JJ9COZJEY810NQBFXMCU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/CoreHaptics-F56H74E7ZOXODIZN2KW4C8IAK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/Accessibility-6GTVEZLP6OCEPM7MNVQAQHCWC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/CoreLocation-6ONGMYEFI9XRHX4CIMQ85OY8R.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/DataDetection-ABBKMC1YQBEAQU3P1I5JLUKJW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/OpenGLES-6A86WEW5KLJJ65SJ7NITSFWYP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/Symbols-2M2WYUWZKVZ3YIG3TD51DQ0QT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/LocalAuthentication-3GNZES9POLKZVPMKSQEWA5SOU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/Metal-AAAGNGOB3JZBJ0JACUS6QK54Q.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/CloudKit-8HS6BAGKC6HPRXJ16RVY1GREV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/CoreMotion-1YXUI6VC85QG6HGI873O8KOI8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/UIUtilities-EWYOX60OA6WTE48KIAPBV7OQ0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/CoreTransferable-FNC4KELTEH1CDGNERVNO8APH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/ModelIO-7468KDX266MSGWD9DF3H0U8JC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/Network-2AYOB9C4LAMUXVFJ389CTIYTL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/UniformTypeIdentifiers-A807HEGBFDZZSA47W63N4VFEP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/CoreVideo-9U6I7OLUV3ULOYBRFJQ8GQ7W6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/UserNotifications-7ZBS7IE6LDAQ1XDPP81IMI4PA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/CoreMIDI-CODZ4X64LPNMKGU67YO8XCIJ4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/FileProvider-96WYCJ7QAS1BV1U2IIQBYYUR7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/AVRouting-CU73UQN6FUWQAPB982VEEFYS4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/CoreML-CJE9UYMFDGMLDH5QPS07RPFVI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/CoreMedia-37B29SRCVKKR91QRKL1OM1DVO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/AudioToolbox-AFC9HNN0NK6FIR1R0MM3MFFU1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/CoreImage-3ZY94ACHI201KKO85BH3OT63R.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/QuartzCore-9CCTWMY4MS63AUUI25D1ELRBJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/Accelerate-CREBQTRU09E9XWCB333WW26M0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/CoreData-EOFUIOOONGDK760MXD2IG271C.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/Vision-5JN13VOURLGJNYXF3PD4LWJOS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/MediaToolbox-CXQS0NFK6P7OE912SJTTHQ3R1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/SwiftUICore-262L1T7YM4LLYX30UOH0ZL98W.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/AVFAudio-5VQ5ALH1EL6L7UOMTSHH09FG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/UIKit-BRGXE219473BSH7RXNWQ8FTOF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/AVFoundation-57SQE9OO1ZYDT3BYMQBIZES34.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/GLKit-2A7TNIJ697L2NJXKQEUX1JDFI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/GameController-AIN6Q3PR3P89TO4OGADT4ICS9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/SwiftUI-5JOR93PTM9V40TWDZBTKWC9PP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/MultipeerConnectivity-B8DIQE7EUM8505AX4SSJCSBHT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/SpriteKit-A9AUGHTMVGVO9MRUSN5MEM3A5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/SceneKit-C34331NO3DNG0AZ3Z9STVLTPM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/ARKit-DT9L7R7MH1P7VCM4GZ8GI9X2K.pcm
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ Lumibreak (in target 'Lumibreak' from project 'Lumibreak')
+
+EmitSwiftModule normal arm64 (in target 'Lumibreak' from project 'Lumibreak')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    
+/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/Arena.swift:282:18: warning: conformance of 'Arena' to protocol 'ARSessionDelegate' crosses into main actor-isolated code and can cause data races; this is an error in the Swift 6 language mode
+extension Arena: ARSessionDelegate {
+                 ^
+/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/Arena.swift:282:18: note: isolate this conformance to the main actor with '@MainActor'
+extension Arena: ARSessionDelegate {
+                 ^
+                 @MainActor 
+/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/Arena.swift:282:1: note: mark all declarations used in the conformance 'nonisolated'
+extension Arena: ARSessionDelegate {
+^
+/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/Arena.swift:282:18: note: turn data races into runtime errors with '@preconcurrency'
+extension Arena: ARSessionDelegate {
+                 ^
+                 @preconcurrency 
+/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/Arena.swift:283:8: note: main actor-isolated instance method 'session(_:didUpdate:)' cannot satisfy nonisolated requirement
+  func session(_ session: ARSession, didUpdate frame: ARFrame) {
+       ^
+/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/Arena.swift:311:8: note: main actor-isolated instance method 'session(_:didAdd:)' cannot satisfy nonisolated requirement
+  func session(_ session: ARSession, didAdd anchors: [ARAnchor]) { track(anchors) }
+       ^
+/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/Arena.swift:312:8: note: main actor-isolated instance method 'session(_:didUpdate:)' cannot satisfy nonisolated requirement
+  func session(_ session: ARSession, didUpdate anchors: [ARAnchor]) { track(anchors) }
+       ^
+/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/Arena.swift:313:8: note: main actor-isolated instance method 'session(_:didRemove:)' cannot satisfy nonisolated requirement
+  func session(_ session: ARSession, didRemove anchors: [ARAnchor]) {
+       ^
+/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/Arena.swift:282:1: warning: conformance of 'Arena' to protocol 'ARSessionObserver' crosses into main actor-isolated code and can cause data races; this is an error in the Swift 6 language mode
+extension Arena: ARSessionDelegate {
+^
+/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/Arena.swift:282:1: note: isolate this conformance to the main actor with '@MainActor'
+extension Arena: ARSessionDelegate {
+^
+                 @MainActor 
+/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/Arena.swift:282:1: note: mark all declarations used in the conformance 'nonisolated'
+extension Arena: ARSessionDelegate {
+^
+/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/Arena.swift:282:1: note: turn data races into runtime errors with '@preconcurrency'
+extension Arena: ARSessionDelegate {
+^
+                 @preconcurrency 
+/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/Arena.swift:308:8: note: main actor-isolated instance method 'session(_:didOutputCollaborationData:)' cannot satisfy nonisolated requirement
+  func session(_ session: ARSession, didOutputCollaborationData data: ARSession.CollaborationData) {
+       ^
+
+SwiftCompile normal arm64 Compiling\ Sfx.swift,\ Views.swift /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/Sfx.swift /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/Views.swift (in target 'Lumibreak' from project 'Lumibreak')
+SwiftCompile normal arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/Sfx.swift (in target 'Lumibreak' from project 'Lumibreak')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    
+
+SwiftCompile normal arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/Views.swift (in target 'Lumibreak' from project 'Lumibreak')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    
+
+SwiftCompile normal arm64 Compiling\ Detector.swift,\ Game.swift /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/Detector.swift /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/Game.swift (in target 'Lumibreak' from project 'Lumibreak')
+SwiftCompile normal arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/Detector.swift (in target 'Lumibreak' from project 'Lumibreak')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    
+
+SwiftCompile normal arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/Game.swift (in target 'Lumibreak' from project 'Lumibreak')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    
+
+SwiftCompile normal arm64 Compiling\ App.swift,\ Arena.swift /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/App.swift /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/Arena.swift (in target 'Lumibreak' from project 'Lumibreak')
+SwiftCompile normal arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/App.swift (in target 'Lumibreak' from project 'Lumibreak')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    
+
+SwiftCompile normal arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/Arena.swift (in target 'Lumibreak' from project 'Lumibreak')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    
+/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/Arena.swift:282:18: warning: conformance of 'Arena' to protocol 'ARSessionDelegate' crosses into main actor-isolated code and can cause data races; this is an error in the Swift 6 language mode
+extension Arena: ARSessionDelegate {
+                 ^
+/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/Arena.swift:282:18: note: isolate this conformance to the main actor with '@MainActor'
+extension Arena: ARSessionDelegate {
+                 ^
+                 @MainActor 
+/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/Arena.swift:282:1: note: mark all declarations used in the conformance 'nonisolated'
+extension Arena: ARSessionDelegate {
+^
+/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/Arena.swift:282:18: note: turn data races into runtime errors with '@preconcurrency'
+extension Arena: ARSessionDelegate {
+                 ^
+                 @preconcurrency 
+/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/Arena.swift:283:8: note: main actor-isolated instance method 'session(_:didUpdate:)' cannot satisfy nonisolated requirement
+  func session(_ session: ARSession, didUpdate frame: ARFrame) {
+       ^
+/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/Arena.swift:311:8: note: main actor-isolated instance method 'session(_:didAdd:)' cannot satisfy nonisolated requirement
+  func session(_ session: ARSession, didAdd anchors: [ARAnchor]) { track(anchors) }
+       ^
+/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/Arena.swift:312:8: note: main actor-isolated instance method 'session(_:didUpdate:)' cannot satisfy nonisolated requirement
+  func session(_ session: ARSession, didUpdate anchors: [ARAnchor]) { track(anchors) }
+       ^
+/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/Arena.swift:313:8: note: main actor-isolated instance method 'session(_:didRemove:)' cannot satisfy nonisolated requirement
+  func session(_ session: ARSession, didRemove anchors: [ARAnchor]) {
+       ^
+/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/Arena.swift:282:1: warning: conformance of 'Arena' to protocol 'ARSessionObserver' crosses into main actor-isolated code and can cause data races; this is an error in the Swift 6 language mode
+extension Arena: ARSessionDelegate {
+^
+/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/Arena.swift:282:1: note: isolate this conformance to the main actor with '@MainActor'
+extension Arena: ARSessionDelegate {
+^
+                 @MainActor 
+/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/Arena.swift:282:1: note: mark all declarations used in the conformance 'nonisolated'
+extension Arena: ARSessionDelegate {
+^
+/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/Arena.swift:282:1: note: turn data races into runtime errors with '@preconcurrency'
+extension Arena: ARSessionDelegate {
+^
+                 @preconcurrency 
+/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/Arena.swift:308:8: note: main actor-isolated instance method 'session(_:didOutputCollaborationData:)' cannot satisfy nonisolated requirement
+  func session(_ session: ARSession, didOutputCollaborationData data: ARSession.CollaborationData) {
+       ^
+
+SwiftCompile normal arm64 Compiling\ GeneratedAssetSymbols.swift /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'Lumibreak' from project 'Lumibreak')
+
+SwiftCompile normal arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'Lumibreak' from project 'Lumibreak')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for Lumibreak (in target 'Lumibreak' from project 'Lumibreak')
+
+SwiftDriver\ Compilation\ Requirements Lumibreak normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Lumibreak' from project 'Lumibreak')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Lumibreak -Onone @/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Objects-normal/arm64/Lumibreak.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -target arm64-apple-ios17.0 -g -module-cache-path /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos -F /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/PackageFrameworks -F /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos -c -j5 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache -output-file-map /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Objects-normal/arm64/Lumibreak-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Objects-normal/arm64/Lumibreak.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Objects-normal/arm64/Lumibreak_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Lumibreak-generated-files.hmap -Xcc -I/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Lumibreak-own-target-headers.hmap -Xcc -I/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Lumibreak-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak-e3880722d4d5ee0375d2467ae53efae1-VFS-iphoneos/all-product-headers.yaml -Xcc -iquote -Xcc /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Lumibreak-project-headers.hmap -Xcc -I/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/include -Xcc -I/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Objects-normal/arm64/Lumibreak-Swift.h -working-directory /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Compiling GeneratedAssetSymbols.swift (in target 'Lumibreak' from project 'Lumibreak')
+
+SwiftCompile normal arm64 Compiling\ L10n.swift,\ Net.swift /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/L10n.swift /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/Net.swift (in target 'Lumibreak' from project 'Lumibreak')
+
+SwiftCompile normal arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/L10n.swift (in target 'Lumibreak' from project 'Lumibreak')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    
+
+SwiftCompile normal arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/Net.swift (in target 'Lumibreak' from project 'Lumibreak')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    
+/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/Net.swift:83:29: warning: capture of 'p' with non-Sendable type 'Net.Peer?' in a '@Sendable' closure
+        guard let self, let p, self.peers.contains(where: { $0 === p }) else { return }
+                            ^
+/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/Net.swift:7:15: note: class 'Peer' does not conform to the 'Sendable' protocol
+  final class Peer {
+              ^
+
+SwiftMergeGeneratedHeaders /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/DerivedSources/Lumibreak-Swift.h /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Objects-normal/arm64/Lumibreak-Swift.h (in target 'Lumibreak' from project 'Lumibreak')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Objects-normal/arm64/Lumibreak-Swift.h -o /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/DerivedSources/Lumibreak-Swift.h
+
+Copy /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/Lumibreak.swiftmodule/arm64-apple-ios.swiftmodule /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Objects-normal/arm64/Lumibreak.swiftmodule (in target 'Lumibreak' from project 'Lumibreak')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Objects-normal/arm64/Lumibreak.swiftmodule /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/Lumibreak.swiftmodule/arm64-apple-ios.swiftmodule
+
+Copy /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/Lumibreak.swiftmodule/arm64-apple-ios.swiftdoc /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Objects-normal/arm64/Lumibreak.swiftdoc (in target 'Lumibreak' from project 'Lumibreak')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Objects-normal/arm64/Lumibreak.swiftdoc /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/Lumibreak.swiftmodule/arm64-apple-ios.swiftdoc
+
+Copy /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/Lumibreak.swiftmodule/arm64-apple-ios.abi.json /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Objects-normal/arm64/Lumibreak.abi.json (in target 'Lumibreak' from project 'Lumibreak')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Objects-normal/arm64/Lumibreak.abi.json /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/Lumibreak.swiftmodule/arm64-apple-ios.abi.json
+
+Copy /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/Lumibreak.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Objects-normal/arm64/Lumibreak.swiftsourceinfo (in target 'Lumibreak' from project 'Lumibreak')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Objects-normal/arm64/Lumibreak.swiftsourceinfo /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/Lumibreak.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo
+
+LinkAssetCatalog /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/Assets.xcassets (in target 'Lumibreak' from project 'Lumibreak')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    builtin-linkAssetCatalog --thinned /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/assetcatalog_output/thinned --thinned-dependencies /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/assetcatalog_generated_info.plist_thinned --unthinned /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/assetcatalog_output/unthinned --unthinned-dependencies /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/assetcatalog_generated_info.plist_unthinned --output /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/Lumibreak.app --plist-output /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/assetcatalog_generated_info.plist
+note: Emplaced /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/Lumibreak.app/AppIcon76x76@2x~ipad.png (in target 'Lumibreak' from project 'Lumibreak')
+note: Emplaced /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/Lumibreak.app/Assets.car (in target 'Lumibreak' from project 'Lumibreak')
+note: Emplaced /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/Lumibreak.app/AppIcon60x60@2x.png (in target 'Lumibreak' from project 'Lumibreak')
+
+ProcessInfoPlistFile /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/Lumibreak.app/Info.plist /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/Info.plist (in target 'Lumibreak' from project 'Lumibreak')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    builtin-infoPlistUtility /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/App/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/Lumibreak.app/PkgInfo -expandbuildsettings -format binary -platform iphoneos -additionalcontentfile /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/assetcatalog_generated_info.plist -requiredArchitecture arm64 -o /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/Lumibreak.app/Info.plist
+
+SwiftDriverJobDiscovery normal arm64 Compiling L10n.swift, Net.swift (in target 'Lumibreak' from project 'Lumibreak')
+
+SwiftDriverJobDiscovery normal arm64 Compiling Sfx.swift, Views.swift (in target 'Lumibreak' from project 'Lumibreak')
+
+SwiftDriverJobDiscovery normal arm64 Compiling Detector.swift, Game.swift (in target 'Lumibreak' from project 'Lumibreak')
+
+SwiftDriverJobDiscovery normal arm64 Compiling App.swift, Arena.swift (in target 'Lumibreak' from project 'Lumibreak')
+
+SwiftDriver\ Compilation Lumibreak normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Lumibreak' from project 'Lumibreak')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    builtin-Swift-Compilation -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Lumibreak -Onone @/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Objects-normal/arm64/Lumibreak.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -target arm64-apple-ios17.0 -g -module-cache-path /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos -F /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/PackageFrameworks -F /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos -c -j5 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/SDKStatCaches.noindex/iphoneos26.5-23F81a-688ef53f1462e2c8f657fdc38a81448fee66e23052a0157c865c76b268046726.sdkstatcache -output-file-map /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Objects-normal/arm64/Lumibreak-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Objects-normal/arm64/Lumibreak.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Objects-normal/arm64/Lumibreak_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Lumibreak-generated-files.hmap -Xcc -I/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Lumibreak-own-target-headers.hmap -Xcc -I/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Lumibreak-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak-e3880722d4d5ee0375d2467ae53efae1-VFS-iphoneos/all-product-headers.yaml -Xcc -iquote -Xcc /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Lumibreak-project-headers.hmap -Xcc -I/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/include -Xcc -I/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Objects-normal/arm64/Lumibreak-Swift.h -working-directory /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/Lumibreak.app/Lumibreak.debug.dylib normal (in target 'Lumibreak' from project 'Lumibreak')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0 -dynamiclib -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -O0 -L/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphoneos -L/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos -F/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphoneos -F/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/PackageFrameworks -F/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos -filelist /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Objects-normal/arm64/Lumibreak.LinkFileList -install_name @rpath/Lumibreak.debug.dylib -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/PackageFrameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Objects-normal/arm64/Lumibreak_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -dependency_info -Xlinker /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Objects-normal/arm64/Lumibreak_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Objects-normal/arm64/Lumibreak.swiftmodule @/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Objects-normal/arm64/Lumibreak-linker-args.resp -Wl,-no_warn_duplicate_libraries -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -o /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/Lumibreak.app/Lumibreak.debug.dylib -Xlinker -add_ast_path -Xlinker /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/LBCore.build/Debug-iphoneos/LBCore.build/Objects-normal/arm64/LBCore.swiftmodule @/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/LBCore.build/Debug-iphoneos/LBCore.build/Objects-normal/arm64/LBCore-linker-args.resp
+
+ConstructStubExecutorLinkFileList /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Lumibreak-ExecutorLinkFileList-normal-arm64.txt (in target 'Lumibreak' from project 'Lumibreak')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    construct-stub-executor-link-file-list /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/Lumibreak.app/Lumibreak.debug.dylib /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Lumibreak-ExecutorLinkFileList-normal-arm64.txt
+note: Using stub executor library with Swift entry point. (in target 'Lumibreak' from project 'Lumibreak')
+
+Ld /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/Lumibreak.app/Lumibreak normal (in target 'Lumibreak' from project 'Lumibreak')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0 -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -O0 -L/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos -F/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/PackageFrameworks -F/Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/PackageFrameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -rdynamic -Xlinker -no_deduplicate -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Lumibreak-DebugDylibPath-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Lumibreak-DebugDylibInstallName-normal-arm64.txt -Xlinker -filelist -Xlinker /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Lumibreak-ExecutorLinkFileList-normal-arm64.txt /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/Lumibreak.app/Lumibreak.debug.dylib -o /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/Lumibreak.app/Lumibreak
+
+CopySwiftLibs /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/Lumibreak.app (in target 'Lumibreak' from project 'Lumibreak')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/Lumibreak.app/Lumibreak.debug.dylib --scan-folder /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/Lumibreak.app/Frameworks --scan-folder /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/Lumibreak.app/PlugIns --scan-folder /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/Lumibreak.app/SystemExtensions --scan-folder /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/Lumibreak.app/Extensions --platform iphoneos --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.pZ1PPd/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/Lumibreak.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os --back-deploy-swift-span
+Ignoring --strip-bitcode because --sign was not passed
+
+ExtractAppIntentsMetadata (in target 'Lumibreak' from project 'Lumibreak')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.pZ1PPd/Metal.xctoolchain --module-name Lumibreak --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk --xcode-version 17F113 --platform-family iOS --deployment-target 17.0 --bundle-identifier com.austin410203.lumibreak --output /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/Lumibreak.app --target-triple arm64-apple-ios17.0 --binary-file /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/Lumibreak.app/Lumibreak --dependency-file /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Objects-normal/arm64/Lumibreak_dependency_info.dat --stringsdata-file /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Objects-normal/arm64/Lumibreak.SwiftFileList --metadata-file-list /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Lumibreak.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Lumibreak.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Objects-normal/arm64/Lumibreak.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-31 17:25:03.761 appintentsmetadataprocessor[1818:9200] Starting appintentsmetadataprocessor export
+2026-12-31 17:25:03.763 appintentsmetadataprocessor[1818:9200] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+AppIntentsSSUTraining (in target 'Lumibreak' from project 'Lumibreak')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/Lumibreak.app/Info.plist --temp-dir-path /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/ssu --bundle-id com.austin410203.lumibreak --product-path /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/Lumibreak.app --extracted-metadata-path /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/Lumibreak.app/Metadata.appintents --metadata-file-list /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Intermediates.noindex/Lumibreak.build/Debug-iphoneos/Lumibreak.build/Lumibreak.DependencyMetadataFileList --source-file /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/Lumibreak.app/Info.plist --archive-ssu-assets
+2026-12-31 17:25:03.790 appintentsnltrainingprocessor[1819:9203] Parsing options for appintentsnltrainingprocessor
+2026-12-31 17:25:03.790 appintentsnltrainingprocessor[1819:9203] Starting AppIntents SSU YAML Generation
+2026-12-31 17:25:03.794 appintentsnltrainingprocessor[1819:9203] No AppShortcuts found - Skipping.
+
+RegisterExecutionPolicyException /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/Lumibreak.app (in target 'Lumibreak' from project 'Lumibreak')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    builtin-RegisterExecutionPolicyException /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/Lumibreak.app
+
+Validate /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/Lumibreak.app (in target 'Lumibreak' from project 'Lumibreak')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    builtin-validationUtility /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/Lumibreak.app -shallow-bundle -infoplist-subpath Info.plist
+
+Touch /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/Lumibreak.app (in target 'Lumibreak' from project 'Lumibreak')
+    cd /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS
+    /usr/bin/touch -c /Users/runner/work/3D_Lumibreak_iOS/3D_Lumibreak_iOS/build/Build/Products/Debug-iphoneos/Lumibreak.app
+
+** BUILD SUCCEEDED **
+
