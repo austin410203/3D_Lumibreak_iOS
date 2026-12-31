@@ -2,6 +2,7 @@
 name: iOS
 on: { push: { branches: [main] }, workflow_dispatch: {} }
 permissions: { contents: write }
+concurrency: { group: ios, cancel-in-progress: true }
 jobs:
   core:
     if: ${{ !github.event.repository.private }}
@@ -23,9 +24,24 @@ jobs:
           pip install -q "torch==2.5.0" "torchvision==0.20.0" "coremltools==8.1" "numpy<2" pillow loguru opencv-python-headless tabulate psutil thop ninja pycocotools tensorboard tqdm
           python tools/make_detector.py
       - { uses: actions/upload-artifact@v4, with: { name: model, path: App/Model } }
+  # 真機編譯不需要模型，和模型轉檔同時跑，早點看到型別錯誤
+  device:
+    if: ${{ !github.event.repository.private }}
+    runs-on: macos-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1); [ -n "$X" ] && sudo xcode-select -s "$X"; xcodebuild -version; brew install xcodegen; xcodegen generate
+      - id: build
+        run: |
+          mkdir -p ci-out; D='generic/platform=iOS'
+          set +e; xcodebuild -project Lumibreak.xcodeproj -scheme Lumibreak -configuration Debug -sdk iphoneos -destination "$D" -derivedDataPath build CODE_SIGNING_ALLOWED=NO build > ci-out/build.log 2>&1; rc=$?
+          grep -E "error:|BUILD (SUCCEEDED|FAILED)" ci-out/build.log | sort -u | head -80 | tee ci-out/errors.txt; exit $rc
+      - if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with: { name: out-iphoneos, path: ci-out }
   app:
     needs: model
-    strategy: { fail-fast: false, matrix: { sdk: [iphoneos, iphonesimulator] } }
     runs-on: macos-latest
     timeout-minutes: 40
     steps:
@@ -34,10 +50,10 @@ jobs:
       - run: X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1); [ -n "$X" ] && sudo xcode-select -s "$X"; xcodebuild -version; brew install xcodegen; xcodegen generate
       - id: build
         run: |
-          mkdir -p ci-out; [ ${{ matrix.sdk }} = iphoneos ] && D='generic/platform=iOS' || D='generic/platform=iOS Simulator'
-          set +e; xcodebuild -project Lumibreak.xcodeproj -scheme Lumibreak -configuration Debug -sdk ${{ matrix.sdk }} -destination "$D" -derivedDataPath build CODE_SIGNING_ALLOWED=NO build > ci-out/build.log 2>&1; rc=$?
+          mkdir -p ci-out; D='generic/platform=iOS Simulator'
+          set +e; xcodebuild -project Lumibreak.xcodeproj -scheme Lumibreak -configuration Debug -sdk iphonesimulator -destination "$D" -derivedDataPath build CODE_SIGNING_ALLOWED=NO build > ci-out/build.log 2>&1; rc=$?
           grep -E "error:|BUILD (SUCCEEDED|FAILED)" ci-out/build.log | sort -u | head -80 | tee ci-out/errors.txt; exit $rc
-      - if: ${{ matrix.sdk == 'iphonesimulator' }}
+      - if: ${{ steps.build.outcome == 'success' }}
         run: |
           APP=build/Build/Products/Debug-iphonesimulator/Lumibreak.app; ls "$APP" | grep -q YOLOX.mlmodelc || { echo "model missing"; exit 1; }
           U=$(xcrun simctl list devices available | grep -E "iPhone 1[67] Pro \(" | head -1 | grep -oE "[0-9A-F-]{36}")
@@ -52,15 +68,15 @@ jobs:
           grep RULE ci-out/run.log; grep -q "CMSHOT done" ci-out/run.log && ! grep -q "RULE BAD" ci-out/run.log
       - if: ${{ always() }}
         uses: actions/upload-artifact@v4
-        with: { name: "out-${{ matrix.sdk }}", path: ci-out }
+        with: { name: "out-iphonesimulator", path: ci-out }
   publish:
     if: ${{ always() && !github.event.repository.private }}
-    needs: [core, app]
+    needs: [core, device, app]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - { uses: actions/download-artifact@v4, with: { path: ci-out, pattern: "out-*" }, continue-on-error: true }
       - run: |
-          mkdir -p ci-out; echo "core=${{ needs.core.result }} app=${{ needs.app.result }}" > ci-out/summary.txt
+          mkdir -p ci-out; echo "core=${{ needs.core.result }} device=${{ needs.device.result }} app=${{ needs.app.result }}" > ci-out/summary.txt
           git config user.email hello@emptyoffice.app; git config user.name "Empty Office"
           git checkout --orphan native-ci; git rm -rf --cached . >/dev/null; git add -f ci-out; git commit -m "CI $GITHUB_RUN_NUMBER" -q; git push -f origin native-ci

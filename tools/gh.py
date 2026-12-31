@@ -34,7 +34,7 @@ elif cmd == 'runs':
     for w in api('GET', f'/repos/{REPO}/actions/runs?per_page=5')['workflow_runs']:
         print(w['run_number'], w['status'], w['conclusion'], w['head_sha'][:7], w['display_title'][:60])
 elif cmd == 'jobs':
-    run = api('GET', f'/repos/{REPO}/actions/runs?per_page=1')['workflow_runs'][0]
+    run = next(w for w in api('GET', f'/repos/{REPO}/actions/runs?per_page=10')['workflow_runs'] if w['conclusion'] != 'skipped')
     for j in api('GET', f"/repos/{REPO}/actions/runs/{run['id']}/jobs")['jobs']:
         print(j['name'], j['status'], j['conclusion'], [(s['name'], s['conclusion']) for s in j['steps'] if s['conclusion'] not in ('success', 'skipped', None)])
 elif cmd == 'dispatch':
@@ -43,7 +43,7 @@ elif cmd == 'dispatch':
 elif cmd == 'asc':        # asc status|sub|legal|prepare
     api('POST', f'/repos/{REPO}/actions/workflows/asc.yml/dispatches', {'ref': 'main', 'inputs': {'task': sys.argv[2]}}); print('dispatched asc', sys.argv[2])
 elif cmd == 'log':        # 最近一次 run 的 log
-    run = api('GET', f'/repos/{REPO}/actions/runs?per_page=1')['workflow_runs'][0]
+    run = next(w for w in api('GET', f'/repos/{REPO}/actions/runs?per_page=10')['workflow_runs'] if w['conclusion'] != 'skipped')
     class NoAuth(urllib.request.HTTPRedirectHandler):
         def redirect_request(self, req, fp, code, msg, headers, newurl): return urllib.request.Request(newurl)
     for j in api('GET', f"/repos/{REPO}/actions/runs/{run['id']}/jobs")['jobs']:
