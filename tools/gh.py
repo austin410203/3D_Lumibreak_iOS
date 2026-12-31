@@ -63,3 +63,13 @@ elif cmd == 'secrets':
 elif cmd == 'cancel':   # 取消還在跑的 CI（保留最新一次）
     for w in [w for w in api('GET', f'/repos/{REPO}/actions/runs?per_page=10')['workflow_runs'] if w['status'] != 'completed'][int(sys.argv[2]) if len(sys.argv) > 2 else 0:]:
         api('POST', f"/repos/{REPO}/actions/runs/{w['id']}/cancel"); print('cancelled', w['run_number'])
+elif cmd == 'rerun':    # 排不到 Mac 而被取消（0 個步驟）的工作自動重排；真的失敗不重跑
+    for w in api('GET', f'/repos/{REPO}/actions/runs?per_page=4')['workflow_runs']:
+        if w['status'] != 'completed' or w['conclusion'] in ('success', 'skipped') or w['head_sha'] != sys.argv[2]: continue
+        js = api('GET', f"/repos/{REPO}/actions/runs/{w['id']}/jobs")['jobs']
+        if any(j['conclusion'] == 'cancelled' and not j['steps'] for j in js) and not any(j['conclusion'] == 'failure' for j in js):
+            api('POST', f"/repos/{REPO}/actions/runs/{w['id']}/rerun-failed-jobs"); print('requeued', w['run_number'])
+elif cmd == 'last':     # last SHA EVENT
+    w = next(w for w in api('GET', f'/repos/{REPO}/actions/runs?per_page=10')['workflow_runs'] if w['head_sha'] == sys.argv[2] and w['event'] == sys.argv[3])
+    js = api('GET', f"/repos/{REPO}/actions/runs/{w['id']}/jobs")['jobs']
+    print(w['run_number'], w['status'], w['conclusion'], [(j['name'], j['conclusion'], [s['name'][:60] for s in j['steps'] if s['conclusion'] == 'failure']) for j in js])

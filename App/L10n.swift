@@ -7,6 +7,7 @@ private let lang: Int = {
   return l.hasPrefix("zh") ? 0 : l.hasPrefix("ja") ? 2 : l.hasPrefix("ko") ? 3 : l.hasPrefix("es") ? 4 : 1
 }()
 func L(_ k: String) -> String { T[k]?[lang] ?? k }
+func L(_ k: String, _ n: Int) -> String { L(k).replacingOccurrences(of: "#", with: "\(n)") }
 private let T: [String: [String]] = [
   "title": ["光襲現場", "Lumibreak", "ルミブレイク", "루미브레이크", "Lumibreak"],
   "tag": ["你的房間就是戰場", "Your room is the arena", "部屋がそのまま戦場になる", "내 방이 곧 전장", "Tu cuarto es la arena"],
@@ -17,8 +18,8 @@ private let T: [String: [String]] = [
   "name": ["名字", "Name", "名前", "이름", "Nombre"],
   "best": ["最高分", "Best", "ベスト", "최고 점수", "Récord"],
   "score": ["分數", "Score", "スコア", "점수", "Puntos"],
-  "wave": ["第幾波：", "Wave", "ウェーブ", "웨이브", "Oleada"],
-  "boss": ["頭目！第幾波：", "Boss! Wave", "ボス！ウェーブ", "보스! 웨이브", "¡Jefe! Oleada"],
+  "wave": ["第 # 波", "Wave #", "ウェーブ #", "웨이브 #", "Oleada #"],
+  "boss": ["頭目！第 # 波", "Boss! Wave #", "ボス！ウェーブ #", "보스! 웨이브 #", "¡Jefe! Oleada #"],
   "safeT": ["開始前", "Before you play", "始める前に", "시작하기 전에", "Antes de jugar"],
   "safe": ["・只在自己的房間或私人空間玩，不要在路上或公共場所玩。\n・站在原地轉身就好，不要跑、跳或倒退走。\n・先移開腳邊的東西。\n・只瞄準同意一起玩的人。\n・相機畫面只在手機上即時處理，不會儲存或上傳。",
            "• Play only in a private space, never on streets or in public.\n• Stay in one spot and turn. Don't run, jump or walk backwards.\n• Clear the floor around you first.\n• Aim only at people who agreed to play.\n• Camera images are processed on this phone only. Nothing is saved or uploaded.",

@@ -235,8 +235,8 @@ import LBCore
     gun.isEnabled = showGun; guard showGun else { return }
     kick = max(0, kick - dt * 7)
     let m = camera.m, sway = Float(Arena.now)
-    let local = Transform(scale: V3(repeating: 0.85), rotation: simd_quatf(angle: kick * 0.16, axis: [1, 0, 0]) * simd_quatf(angle: 0.07, axis: [0, 1, 0]),
-                          translation: [0.055, -0.105 + sin(sway * 1.6) * 0.0015 + kick * 0.006, -0.34 + kick * 0.03])
+    let local = Transform(scale: V3(repeating: 0.6), rotation: simd_quatf(angle: kick * 0.16, axis: [1, 0, 0]) * simd_quatf(angle: 0.07, axis: [0, 1, 0]),
+                          translation: [0.05, -0.098 + sin(sway * 1.6) * 0.0015 + kick * 0.006, -0.36 + kick * 0.03])
     gun.setTransformMatrix(m * local.matrix, relativeTo: nil)
   }
   private var muzzle: V3 { let c = camera; return gun?.convert(position: V3(0, 0.005, -0.13), to: nil) ?? c.pos + c.dir * 0.2 }

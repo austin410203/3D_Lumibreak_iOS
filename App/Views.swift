@@ -120,7 +120,7 @@ struct Hud: View {
           Text("\(hp)").font(.title2.bold().monospacedDigit())
         }.frame(width: 150)
         Spacer()
-        if g.solo { VStack(alignment: .trailing) { Text("\(g.score)").font(.title2.bold().monospacedDigit()); Text("\(L("wave")) \(g.wave)").font(.caption) } }
+        if g.solo { VStack(alignment: .trailing) { Text("\(g.score)").font(.title2.bold().monospacedDigit()); Text(L("wave", g.wave)).font(.caption) } }
         else {
           VStack(alignment: .trailing) {
             Text(String(format: "%d:%02d", Int(g.match.remaining) / 60, Int(g.match.remaining) % 60)).font(.title2.bold().monospacedDigit())

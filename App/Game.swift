@@ -142,7 +142,7 @@ import LBCore
     }
     guard screen == .play else { return }
     if solo, arena.drones.isEmpty, hp > 0 {
-      if let n = nextWaveAt { if t >= n { nextWaveAt = nil; wave += 1; arena.spawn(Wave(wave)); say(L(wave % 5 == 0 ? "boss" : "wave") + " \(wave)") } }
+      if let n = nextWaveAt { if t >= n { nextWaveAt = nil; wave += 1; arena.spawn(Wave(wave)); say(L(wave % 5 == 0 ? "boss" : "wave", wave)) } }
       else { nextWaveAt = t + 3; hp = min(Match.maxHP, hp + 60) }
     }
     if firing { fire(t) }
