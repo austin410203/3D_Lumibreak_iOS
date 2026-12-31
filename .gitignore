@@ -6,3 +6,6 @@ keys/
 App/Info.plist
 __pycache__/
 App/Model/
+art/raw/
+blender/*.log
+blender/*.png

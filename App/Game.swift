@@ -5,7 +5,7 @@ import LBCore
 
 @MainActor final class Game: ObservableObject {
   enum Screen { case home, safety, lobby, play, result }
-  @Published var screen: Screen = .home
+  @Published var screen: Screen = .home { didSet { arena.showGun = screen == .play } }
   @Published var solo = true
   @Published var code = ""
   @Published var status = ""

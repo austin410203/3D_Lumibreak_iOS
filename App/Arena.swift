@@ -17,6 +17,9 @@ import LBCore
   private let root = AnchorEntity(world: .zero)
   private var sub: Cancellable?
   private var rings: [Int: Entity] = [:]
+  private let gun = Arena.model("blaster")
+  private var kick: Float = 0
+  var showGun = false
   private var beams: [(e: Entity, until: Double)] = []
   private struct Bolt { var e: Entity, dir: V3, damage: Int, life: Float }
   private var bolts: [Bolt] = []
@@ -49,6 +52,7 @@ import LBCore
     #endif
     super.init()
     view.scene.addAnchor(root)
+    if let gun { gun.isEnabled = false; root.addChild(gun) }
     #if targetEnvironment(simulator)
     simRoom()
     #else
@@ -122,6 +126,7 @@ import LBCore
   // MARK: 每格更新
   private func step(_ dt: Float) {
     let now = Arena.now, cam = camera
+    holdGun(dt)
     // ARKit 不提供參與者的追蹤狀態：3 秒沒更新就當作「未對位」，不用過期位置判定
     for (id, t) in remoteAt where now - t > 3 { remote[id] = nil; remoteAt[id] = nil }
     beams.removeAll { b in if now > b.until { b.e.removeFromParent(); return true }; return false }
@@ -174,8 +179,9 @@ import LBCore
     let e = objects.damage(id, n, now: Arena.now); if e != nil { burst(it.position, it.effect.color) }; return e
   }
   func beam(_ w: Weapon, to distance: Float, color: UIColor) {
-    let c = camera, r = V3(c.m.columns.0.x, c.m.columns.0.y, c.m.columns.0.z), u = V3(c.m.columns.1.x, c.m.columns.1.y, c.m.columns.1.z)
-    line(from: c.pos + r * 0.06 - u * 0.09 + c.dir * 0.2, to: c.pos + c.dir * distance, w == .lance ? 0.022 : 0.009, color)
+    let c = camera
+    kick = w == .pulse ? 0.45 : 1
+    line(from: muzzle, to: c.pos + c.dir * distance, w == .lance ? 0.022 : 0.009, color)
   }
   /// 其他玩家開槍：光束從他手機在我世界裡的位置射出
   func remoteBeam(_ arID: UUID, _ w: Weapon, color: UIColor) {
@@ -210,21 +216,30 @@ import LBCore
   }
   func clearDrones() { drones.forEach { $0.e.removeFromParent() }; drones = []; bolts.forEach { $0.e.removeFromParent() }; bolts = []; wave = nil }
 
-  /// 有正式模型就用正式模型，沒有就用暫用幾何體
-  private static let droneAsset: Entity? = Bundle.main.url(forResource: "drone", withExtension: "usdz").flatMap { try? Entity.load(contentsOf: $0) }
+  // 模型由 blender/build.py 產生，正面朝 -Z
+  private static func model(_ n: String) -> Entity? {
+    guard let u = Bundle.main.url(forResource: n, withExtension: "usdz") else { return nil }
+    return try? Entity.load(contentsOf: u)
+  }
+  private static let droneAsset = model("drone"), bossAsset = model("boss")
+  static var assetsOK: Bool { droneAsset != nil && bossAsset != nil && model("blaster") != nil }
   private static func drone(boss: Bool) -> Entity {
-    let e = Entity(); e.scale = .one * (boss ? 1.9 : 1)
-    if let a = droneAsset { e.addChild(a.clone(recursive: true)); return e }
-    let shell = SimpleMaterial(color: UIColor(white: 0.16, alpha: 1), roughness: 0.35, isMetallic: true), glow = UnlitMaterial(color: boss ? .systemOrange : .systemPink)
-    e.addChild(ModelEntity(mesh: .generateSphere(radius: 0.1), materials: [shell]))
-    let eye = ModelEntity(mesh: .generateSphere(radius: 0.045), materials: [glow]); eye.position.z = -0.075; e.addChild(eye)
-    for i in 0..<4 {
-      let a = Float(i) * .pi / 2 + .pi / 4, arm = ModelEntity(mesh: .generateBox(size: [0.17, 0.018, 0.03], cornerRadius: 0.008), materials: [shell])
-      arm.position = [cos(a) * 0.14, 0.02, sin(a) * 0.14]; arm.orientation = simd_quatf(angle: -a, axis: [0, 1, 0]); e.addChild(arm)
-      let pod = ModelEntity(mesh: .generateBox(size: [0.07, 0.02, 0.07], cornerRadius: 0.01), materials: [glow]); pod.position = [cos(a) * 0.22, 0.03, sin(a) * 0.22]; e.addChild(pod)
-    }
+    let e = Entity(); e.scale = V3(repeating: boss ? 1.9 : 1)
+    if let a = boss ? bossAsset : droneAsset { e.addChild(a.clone(recursive: true)) }
     return e
   }
+
+  // MARK: 手上的光槍
+  private func holdGun(_ dt: Float) {
+    guard let gun else { return }
+    gun.isEnabled = showGun; guard showGun else { return }
+    kick = max(0, kick - dt * 7)
+    let m = camera.m, sway = Float(Arena.now)
+    let local = Transform(scale: V3(repeating: 0.85), rotation: simd_quatf(angle: kick * 0.16, axis: [1, 0, 0]) * simd_quatf(angle: 0.07, axis: [0, 1, 0]),
+                          translation: [0.055, -0.105 + sin(sway * 1.6) * 0.0015 + kick * 0.006, -0.34 + kick * 0.03])
+    gun.setTransformMatrix(m * local.matrix, relativeTo: nil)
+  }
+  private var muzzle: V3 { let c = camera; return gun?.convert(position: V3(0, 0.005, -0.13), to: nil) ?? c.pos + c.dir * 0.2 }
   private static func ring(_ color: UIColor) -> Entity {
     let e = Entity(), m = UnlitMaterial(color: color)
     for i in 0..<10 {

@@ -30,7 +30,7 @@ import LBCore
     g.firing = false
   }
   static func run(_ g: Game) async {
-    try? await Task.sleep(for: .seconds(2)); await shot("home")
+    try? await Task.sleep(for: .seconds(2)); await shot("home"); check(Arena.assetsOK, "3D models load")
     g.withSafety(g.startSolo); await shot("safety"); g.acceptSafety(); g.tracking = true
     g.arena.simObjects(); g.arena.look(yaw: 0, pitch: 0); try? await Task.sleep(for: .seconds(1))
     let cup = g.arena.objects.items[0]; g.arena.aim(at: cup.position); await shot("object")
@@ -39,7 +39,9 @@ import LBCore
     for _ in 0..<40 where g.arena.drones.isEmpty { try? await Task.sleep(for: .milliseconds(200)) }
     if let d = g.arena.drones.first { g.arena.aim(at: d.e.position(relativeTo: nil)) }; await shot("drone")
     let s = g.score; await shoot(g, at: { g.arena.drones.first?.e.position(relativeTo: nil) }, seconds: 10)
-    check(g.score >= s + 100, "drone shot down"); g.quit()
+    check(g.score >= s + 100, "drone shot down")
+    g.arena.clearDrones(); g.hp = Match.maxHP; g.wave = 5; g.arena.spawn(Wave(5)); try? await Task.sleep(for: .seconds(1.6))
+    if let d = g.arena.drones.first { g.arena.aim(at: d.e.position(relativeTo: nil)) }; await shot("boss"); g.quit()
 
     g.host(); let foe = Player(id: UUID(), name: "Foe", arID: UUID()); _ = g.match.join(foe)
     g.arena.simPlayer(foe.arID!, at: V3(0.4, 0, -2.5)); await shot("lobby")
