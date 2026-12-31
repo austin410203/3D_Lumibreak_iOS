@@ -1,0 +1,3 @@
+CFBundleDisplayName = "ルミブレイク";
+NSCameraUsageDescription = "部屋を戦場として表示し、物やプレイヤーを認識します。映像は端末内だけで処理します。";
+NSLocalNetworkUsageDescription = "近くのプレイヤーを探して対戦します。";

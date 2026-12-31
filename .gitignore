@@ -1,0 +1,8 @@
+build/
+.build/
+ci-out/
+*.xcodeproj
+keys/
+App/Info.plist
+__pycache__/
+App/Model/

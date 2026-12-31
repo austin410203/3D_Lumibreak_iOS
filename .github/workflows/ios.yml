@@ -1,0 +1,66 @@
+# 核心測試、真機編譯、模擬器自動試玩同時跑；結果推到 native-ci 分支。repo 私人時略過。
+name: iOS
+on: { push: { branches: [main] }, workflow_dispatch: {} }
+permissions: { contents: write }
+jobs:
+  core:
+    if: ${{ !github.event.repository.private }}
+    runs-on: macos-latest
+    timeout-minutes: 10
+    steps: [{ uses: actions/checkout@v4 }, { run: swift run coretest }]
+  model:
+    if: ${{ !github.event.repository.private }}
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - { id: c, uses: actions/cache@v4, with: { path: App/Model, key: "yolox-${{ hashFiles('tools/make_detector.py') }}" } }
+      - if: ${{ steps.c.outputs.cache-hit != 'true' }}
+        uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - if: ${{ steps.c.outputs.cache-hit != 'true' }}
+        run: |
+          pip install -q "torch==2.5.0" "torchvision==0.20.0" "coremltools==8.1" "numpy<2" pillow loguru opencv-python-headless tabulate psutil thop ninja pycocotools tensorboard tqdm
+          python tools/make_detector.py
+      - { uses: actions/upload-artifact@v4, with: { name: model, path: App/Model } }
+  app:
+    needs: model
+    strategy: { fail-fast: false, matrix: { sdk: [iphoneos, iphonesimulator] } }
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - { uses: actions/download-artifact@v4, with: { name: model, path: App/Model } }
+      - run: X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1); [ -n "$X" ] && sudo xcode-select -s "$X"; xcodebuild -version; brew install xcodegen; xcodegen generate
+      - id: build
+        run: |
+          mkdir -p ci-out; [ ${{ matrix.sdk }} = iphoneos ] && D='generic/platform=iOS' || D='generic/platform=iOS Simulator'
+          set +e; xcodebuild -project Lumibreak.xcodeproj -scheme Lumibreak -configuration Debug -sdk ${{ matrix.sdk }} -destination "$D" -derivedDataPath build CODE_SIGNING_ALLOWED=NO build > ci-out/build.log 2>&1; rc=$?
+          grep -E "error:|BUILD (SUCCEEDED|FAILED)" ci-out/build.log | sort -u | head -80 | tee ci-out/errors.txt; exit $rc
+      - if: ${{ matrix.sdk == 'iphonesimulator' }}
+        run: |
+          APP=build/Build/Products/Debug-iphonesimulator/Lumibreak.app; ls "$APP" | grep -q YOLOX.mlmodelc || { echo "model missing"; exit 1; }
+          U=$(xcrun simctl list devices available | grep -E "iPhone 1[67] Pro \(" | head -1 | grep -oE "[0-9A-F-]{36}")
+          xcrun simctl bootstatus "$U" -b >/dev/null; xcrun simctl install "$U" $APP
+          xcrun simctl launch --console-pty "$U" com.austin410203.lumibreak -demo -lang zh > ci-out/run.log 2>&1 & P=$!; SEEN=""
+          for i in $(seq 480); do
+            for S in home safety object drone lobby versus result; do
+              if [[ "$SEEN" != *" $S "* ]] && grep -q "CMSHOT $S" ci-out/run.log; then sleep 0.4; xcrun simctl io "$U" screenshot ci-out/$S.png >/dev/null 2>&1; SEEN="$SEEN $S "; fi
+            done
+            grep -q "CMSHOT done" ci-out/run.log && break; kill -0 $P 2>/dev/null || break; sleep 0.25
+          done
+          grep RULE ci-out/run.log; grep -q "CMSHOT done" ci-out/run.log && ! grep -q "RULE BAD" ci-out/run.log
+      - if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with: { name: "out-${{ matrix.sdk }}", path: ci-out }
+  publish:
+    if: ${{ always() && !github.event.repository.private }}
+    needs: [core, app]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - { uses: actions/download-artifact@v4, with: { path: ci-out, pattern: "out-*" }, continue-on-error: true }
+      - run: |
+          mkdir -p ci-out; echo "core=${{ needs.core.result }} app=${{ needs.app.result }}" > ci-out/summary.txt
+          git config user.email hello@emptyoffice.app; git config user.name "Empty Office"
+          git checkout --orphan native-ci; git rm -rf --cached . >/dev/null; git add -f ci-out; git commit -m "CI $GITHUB_RUN_NUMBER" -q; git push -f origin native-ci

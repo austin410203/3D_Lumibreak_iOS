@@ -1,0 +1,3 @@
+CFBundleDisplayName = "光襲現場";
+NSCameraUsageDescription = "把你的房間變成戰場、辨識物件並判斷玩家位置。影像只留在這支手機。";
+NSLocalNetworkUsageDescription = "尋找附近的玩家進行多人對戰。";

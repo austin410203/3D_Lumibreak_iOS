@@ -1,0 +1,3 @@
+CFBundleDisplayName = "Lumibreak";
+NSCameraUsageDescription = "Shows your room as the arena, recognizes objects and detects players. Images stay on this phone.";
+NSLocalNetworkUsageDescription = "Finds nearby players for multiplayer matches.";

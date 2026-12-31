@@ -1,0 +1,3 @@
+CFBundleDisplayName = "Lumibreak";
+NSCameraUsageDescription = "Muestra tu cuarto como arena, reconoce objetos y detecta jugadores. Las imágenes no salen del teléfono.";
+NSLocalNetworkUsageDescription = "Busca jugadores cercanos para partidas multijugador.";
